@@ -2,13 +2,13 @@
 
 A modern and responsive personal portfolio website built using **HTML, CSS, and JavaScript**. This website showcases my profile, technical skills, projects, education, achievements, certifications, and contact information.
 
----
+
 
 ## 📌 About
 
 This portfolio serves as my personal website to present my work, skills, and projects in a professional way. It highlights my journey as a Computer Engineering student and provides visitors with an easy way to explore my projects and connect with me.
 
----
+
 
 ## ✨ Features
 
@@ -24,7 +24,7 @@ This portfolio serves as my personal website to present my work, skills, and pro
 - 📱 Fully Responsive Design
 - 🌙 Smooth Animations & Interactive UI
 
----
+
 
 ## 🛠 Technologies Used
 
@@ -33,7 +33,7 @@ This portfolio serves as my personal website to present my work, skills, and pro
 - JavaScript
 - GitHub Pages
 
----
+
 
 ## 📂 Project Structure
 
@@ -47,7 +47,7 @@ Personal-Portfolio/
 └── README.md
 ```
 
----
+
 
 ## 🚀 Getting Started
 
@@ -67,7 +67,7 @@ index.html
 
 in your preferred web browser.
 
----
+
 
 ## 📌 Website Sections
 
@@ -81,7 +81,7 @@ in your preferred web browser.
 - 📞 Contact
 - 🔗 Social Media
 
----
+
 
 ## 🎯 Objectives
 
@@ -91,7 +91,7 @@ in your preferred web browser.
 - Provide recruiters and collaborators with an easy way to connect.
 - Demonstrate front-end web development skills.
 
----
+
 
 ## 🔮 Future Enhancements
 
@@ -106,7 +106,7 @@ in your preferred web browser.
 - ⚡ Performance Optimizations
 - 📱 Progressive Web App (PWA)
 
----
+
 
 ## 💼 Projects Included
 
@@ -119,7 +119,7 @@ Some featured projects in this portfolio include:
 - 🎮 Basic Python Games
 - More projects coming soon...
 
----
+
 
 ## 🤝 Contributing
 
@@ -130,7 +130,7 @@ Contributions, suggestions, and feedback are welcome!
 3. Commit your changes.
 4. Submit a Pull Request.
 
----
+
 
 ## 👨‍💻 Author
 
@@ -138,18 +138,18 @@ Contributions, suggestions, and feedback are welcome!
 
 GitHub: https://github.com/sangitnipurte
 
----
+
 
 ## 🌐 Live Demo
 
 Visit the live portfolio through **GitHub Pages**.
 
----
+
 
 ## 📄 License
 
 This project is licensed for **personal portfolio and educational purposes**.
 
----
+
 
 ⭐ If you like this portfolio, please consider giving it a **Star ⭐** on GitHub.
