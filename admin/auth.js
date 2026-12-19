@@ -1,0 +1,15 @@
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, EmailAuthProvider, reauthenticateWithCredential, updatePassword} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {firebaseConfig, ADMIN_UID} from './firebase-config.js';
+const $=id=>document.getElementById(id);
+const configured= firebaseConfig.apiKey!=='REPLACE_WITH_API_KEY' && ADMIN_UID!=='REPLACE_WITH_YOUR_FIREBASE_USER_UID';
+let auth, loaded=false;
+function message(s){$('authMessage').textContent=s}
+function showAdmin(yes){$('adminGate').hidden=yes;$('adminSite').hidden=!yes;$('adminTools').hidden=!yes;document.body.classList.toggle('admin-authenticated',yes)}
+function loadEditor(){if(loaded)return;loaded=true;for(const src of ['content.js','script.js']){const s=document.createElement('script');s.src=src;document.body.append(s)}const s=document.querySelector('script[src="script.js"]');s.addEventListener('load',()=>{$('edit')?.click()},{once:true})}
+if(!configured){message('Setup required: edit admin/firebase-config.js with your Firebase project settings and your admin UID. See ADMIN-SETUP.md.')}else{
+try{auth=getAuth(initializeApp(firebaseConfig));onAuthStateChanged(auth,async user=>{if(user && user.uid===ADMIN_UID){showAdmin(true);loadEditor()}else{showAdmin(false);if(user){await signOut(auth);message('This account is not authorized as administrator.')}}});}catch(e){message('Authentication setup error. Check Firebase configuration.')}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!auth)return message('Configure Firebase before signing in.');message('Signing in…');try{const c=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);if(c.user.uid!==ADMIN_UID){await signOut(auth);throw new Error('This account is not authorized.')} $('adminPassword').value='';message('')}catch(err){message(err.code==='auth/invalid-credential'?'Incorrect email or password.':err.message)}});
+$('logoutButton').onclick=async()=>{if(auth)await signOut(auth);$('passwordDialog').close();location.reload()};
+$('passwordButton').onclick=()=>$('passwordDialog').showModal();$('cancelPassword').onclick=()=>$('passwordDialog').close();
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const msg=$('passwordMessage');msg.textContent='';const pass=$('newPassword').value;if(pass!==$('confirmPassword').value)return msg.textContent='New passwords do not match.';if(pass.length<8)return msg.textContent='Use at least 8 characters.';try{const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)throw Error('Not authenticated');const credential=EmailAuthProvider.credential(user.email,$('currentPassword').value);await reauthenticateWithCredential(user,credential);await updatePassword(user,pass);$('passwordForm').reset();msg.textContent='Password updated successfully.';setTimeout(()=>$('passwordDialog').close(),1000)}catch(err){msg.textContent=err.code==='auth/invalid-credential'?'Current password is incorrect.':err.message}});

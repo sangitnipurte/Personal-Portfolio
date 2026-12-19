@@ -1,155 +1,28 @@
-# 🌐 Personal Portfolio Website
+# Sangit Nipurte — Professional Editable Portfolio
 
-A modern and responsive personal portfolio website built using **HTML, CSS, and JavaScript**. This website showcases my profile, technical skills, projects, education, achievements, certifications, and contact information.
+Modern static portfolio for GitHub Pages. HTML/CSS/JavaScript; no build step.
 
+## Start
+Open `index.html` in a browser, or run `python -m http.server 5500` and visit http://localhost:5500.
 
+## Edit content
+Click **Edit portfolio**. Edit text, add/remove entries, and upload profile or project images. Changes are saved in **this browser only** (localStorage) for preview. The editor is not an authenticated admin panel and does not modify GitHub automatically.
 
-## 📌 About
+## Publish changes (important)
+1. In the editor click **Export site content**. This downloads `content.js` and `portfolio-backup.json`.
+2. Replace the repository's root `content.js` with the downloaded `content.js`.
+3. The site will then display the exported content for all visitors after you commit/push. You can also place optimized images in `assets/` and set image paths in the editor, e.g. `assets/project1.webp` (recommended for larger images).
+4. Add your CV as `assets/Sangit_Resume.pdf` and verify the resume button. The CV is not included in this ZIP; do not publish sensitive personal information unintentionally.
+5. Run `git add .`, `git commit -m "Upgrade portfolio"`, and `git push origin main` from the cloned repository.
+6. Check GitHub Settings > Pages for branch deployment configuration.
 
-This portfolio serves as my personal website to present my work, skills, and projects in a professional way. It highlights my journey as a Computer Engineering student and provides visitors with an easy way to explore my projects and connect with me.
+## Important
+- Browser editor changes are local until exported and committed. Use Export frequently.
+- Image uploads in the editor become base64 data in `content.js`, which can make files large. Prefer optimized image files in `assets/` and reference their paths for production.
+- The edit button is visible to everyone; it only edits their own local browser draft, not your public GitHub content. Remove/hide the edit button in `index.html` if you don't want visitors to see it.
+- Review dates, descriptions, links, and certificate statuses for accuracy before publishing.
+- GitHub Pages is static: real admin authentication, cloud image uploads, and automatic remote saving require a backend/CMS.
 
 
-
-## ✨ Features
-
-- 🏠 Attractive Home Page
-- 👨‍💻 About Me Section
-- 💼 Projects Showcase
-- 🛠 Technical Skills
-- 🎓 Education Details
-- 📜 Certifications & Achievements
-- 📂 Resume Download
-- 📞 Contact Form
-- 🔗 Social Media Links
-- 📱 Fully Responsive Design
-- 🌙 Smooth Animations & Interactive UI
-
-
-
-## 🛠 Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
-
-
-
-## 📂 Project Structure
-
-```
-Personal-Portfolio/
-│
-├── index.html
-├── style1.css
-├── script.js
-├── images/
-└── README.md
-```
-
-
-
-## 🚀 Getting Started
-
-### Clone the Repository
-
-```bash
-git clone https://github.com/sangitnipurte/Personal-Portfolio.git
-```
-
-### Open the Project
-
-Open the project folder and launch:
-
-```
-index.html
-```
-
-in your preferred web browser.
-
-
-
-## 📌 Website Sections
-
-- 🏠 Home
-- 👤 About Me
-- 💼 Projects
-- 🛠 Skills
-- 🎓 Education
-- 📜 Certifications
-- 📂 Resume
-- 📞 Contact
-- 🔗 Social Media
-
-
-
-## 🎯 Objectives
-
-- Showcase my technical skills and projects.
-- Build a professional online presence.
-- Present my education and achievements.
-- Provide recruiters and collaborators with an easy way to connect.
-- Demonstrate front-end web development skills.
-
-
-
-## 🔮 Future Enhancements
-
-- 🌙 Dark/Light Theme Toggle
-- 🌍 Multi-language Support
-- 📝 Blog Section
-- 📊 Interactive Project Dashboard
-- 💬 Live Chat Integration
-- 📈 Visitor Analytics
-- 📧 Contact Form with Email Integration
-- 🎥 Project Demo Videos
-- ⚡ Performance Optimizations
-- 📱 Progressive Web App (PWA)
-
-
-
-## 💼 Projects Included
-
-Some featured projects in this portfolio include:
-
-- 🌾 Agricultural Research Centre Website
-- 📊 Result Management System
-- 🎨 Ink Mantra Magic Studio
-- 🐍 Python Programming Repository
-- 🎮 Basic Python Games
-- More projects coming soon...
-
-
-
-## 🤝 Contributing
-
-Contributions, suggestions, and feedback are welcome!
-
-1. Fork the repository.
-2. Create a new branch.
-3. Commit your changes.
-4. Submit a Pull Request.
-
-
-
-## 👨‍💻 Author
-
-**Sangit Nipurte**
-
-GitHub: https://github.com/sangitnipurte
-
-
-
-## 🌐 Live Demo
-
-Visit the live portfolio through **GitHub Pages**.
-
-
-
-## 📄 License
-
-This project is licensed for **personal portfolio and educational purposes**.
-
-
-
-⭐ If you like this portfolio, please consider giving it a **Star ⭐** on GitHub.
+## Admin login
+See `ADMIN-SETUP.md` for Firebase setup. Public site: `/Personal-Portfolio/`; admin login: `/Personal-Portfolio/admin/`. Password change and logout are available after login. Content changes still require export and Git push.
